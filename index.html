@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>QSHE DAY – Spin &amp; Answer</title>
-<link rel="preload" href="fonts/kanit-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/scene.webp" as="image">
 <style>
 @font-face{font-family:'Montserrat';font-weight:600;font-display:swap;src:url(fonts/montserrat-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Montserrat';font-weight:800;font-display:swap;src:url(fonts/montserrat-800-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -15,48 +15,24 @@
 @font-face{font-family:'Anuphan';font-weight:700;font-display:swap;src:url(fonts/anuphan-700-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Kanit';font-weight:800;font-display:swap;src:url(fonts/kanit-800-thai.woff2) format('woff2');unicode-range:U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC}
 @font-face{font-family:'Kanit';font-weight:800;font-display:swap;src:url(fonts/kanit-800-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-:root{
-  --navy:#0B3D78; --pink:#E01383; --ok:#1FA855; --bad:#D62839; --ink:#14233A;
-  --wheel:min(calc(100vh - 100px),55vw,900px);
-  /* rim art geometry (fractions of the rim image) */
-  --fx:.4976; --fy:.3724; --fr:.262;
-}
+:root{--navy:#0B3D78;--pink:#E01383;--ok:#1FA855;--bad:#D62839;--ink:#14233A;--sw:min(100vw,calc(100vh*1672/941))}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Anuphan',system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse 34% 46% at 72% 46%,rgba(255,255,255,.82),rgba(255,255,255,.55) 55%,rgba(255,255,255,0) 100%),radial-gradient(ellipse 32% 15% at 18% 7%,rgba(255,255,255,.85),rgba(255,255,255,0) 100%),#EAF4FC url(img/bg.webp) center bottom/cover no-repeat;min-height:100vh;overflow-x:hidden}
-main{position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(12px,2vw,40px);padding:clamp(96px,13vh,130px) clamp(16px,3vw,56px) 0}
-.brand{position:absolute;top:clamp(16px,3vh,32px);left:clamp(16px,3vw,48px);display:flex;align-items:center;gap:clamp(14px,1.6vw,26px);z-index:3}
-.logo{width:clamp(110px,9.5vw,160px);height:auto;display:block}
-.brand .bar{width:2px;align-self:stretch;margin:8px 0;background:rgba(11,61,120,.35)}
-.brand h1{margin:0;font:800 clamp(38px,3.8vw,64px)/1 'Montserrat','Kanit',sans-serif;color:var(--navy);letter-spacing:-.02em}
-.brand h1 span{color:var(--pink)}
-.tag{margin:6px 0 0;font:600 clamp(16px,1.5vw,25px)/1.2 'Montserrat','Anuphan',sans-serif;color:var(--navy-ink,#0A2F5E)}
-.mascot{position:absolute;left:clamp(8px,2vw,40px);bottom:0;width:clamp(130px,13vw,220px);height:auto;pointer-events:none;z-index:4;filter:drop-shadow(0 8px 12px rgba(6,42,85,.25))}
-
-/* right: game title */
-.game{justify-self:start;padding-bottom:6vh}
-.game h2{margin:0;font:800 clamp(64px,7.6vw,132px)/.98 'Montserrat','Kanit',sans-serif;color:#0A2F5E;letter-spacing:-.03em}
-.game h2 span{display:block;color:#D4116F}
-.sub{margin:20px 0 0;font:600 clamp(22px,2.4vw,40px)/1.25 'Montserrat','Anuphan',sans-serif;color:#0A2F5E}
-
-/* wheel */
-.stage{position:relative;width:var(--wheel);aspect-ratio:1;align-self:end;justify-self:center}
-.stage .rim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.face{position:absolute;z-index:1;left:calc((var(--fx) - var(--fr))*100%);top:calc((var(--fy) - var(--fr))*100%);width:calc(var(--fr)*200%);aspect-ratio:1;will-change:transform}
-.face img{width:100%;height:100%;display:block;border-radius:50%}
-.face svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.num{font:800 26px 'Montserrat',sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:rgba(20,30,60,.55);stroke-width:4;stroke-linejoin:round}
-.glow{fill:none;stroke:#FFF6B0;stroke-width:5;opacity:0}
-.glow.on{opacity:1;animation:glow .6s ease-in-out infinite alternate}
-@keyframes glow{from{stroke:#FFFFFF}to{stroke:#FFE14D}}
-.hub{position:absolute;z-index:3;left:calc(var(--fx)*100%);top:calc(var(--fy)*100%);width:calc(var(--fr)*56%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:5px solid #FFF7E2;cursor:pointer;
-  background:radial-gradient(circle at 40% 32%,#FFFDF5 0 30%,#F6EBD2 70%,#E3CFA4 100%);box-shadow:0 0 0 5px #D9A93A,0 10px 24px rgba(6,42,85,.35);
-  font:800 calc(var(--wheel)*.045)/1 'Montserrat',sans-serif;color:var(--navy);transition:transform .15s}
-.hub span{display:inline-block;transform:rotate(-8deg)}
-.hub:hover{transform:translate(-50%,-50%) scale(1.06)}
-.hub:active{transform:translate(-50%,-50%) scale(.95)}
-.hub:disabled{cursor:default;transform:translate(-50%,-50%)}
+html,body{margin:0;height:100%}
+body{font-family:'Anuphan',system-ui,sans-serif;color:var(--ink);background:#CFE8F6;overflow:hidden;display:grid;place-items:center}
+body::before{content:"";position:fixed;inset:-40px;background:url(img/scene.webp) center/cover;filter:blur(24px) saturate(1.1);opacity:.9}
+.stage{position:relative;width:var(--sw);aspect-ratio:1672/941;background:url(img/scene.webp) center/100% 100% no-repeat;box-shadow:0 0 60px rgba(6,42,85,.25)}
+.face{position:absolute;left:21.950%;top:21.998%;width:30.263%;aspect-ratio:1;will-change:transform;cursor:pointer}
+.face img{width:100%;height:100%;display:block}
+.ptr{position:absolute;left:33.254%;top:14.134%;width:7.536%;height:13.071%;pointer-events:none}
+.landed .ptr{animation:nod .5s ease-in-out 2}
+@keyframes nod{50%{transform:translateY(-4%)}}
+.hub{position:absolute;left:37.051%;top:48.884%;width:5.024%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:url(img/hub.webp) center/100% 100%;color:#0A2F5E;font:800 calc(var(--sw)*.0105)/1 'Montserrat',sans-serif;letter-spacing:.02em;box-shadow:0 0 0 0 rgba(255,255,255,.8);animation:ping 1.8s ease-out infinite}
+.hub:disabled{animation:none;cursor:default}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,255,255,.9)}100%{box-shadow:0 0 0 calc(var(--sw)*.02) rgba(255,255,255,0)}}
+.hub:hover{filter:brightness(1.06)}
 .hub:focus-visible,.btn:focus-visible,.choice:focus-visible,.snd:focus-visible{outline:4px solid var(--pink);outline-offset:4px}
-
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* question overlay */
 .ov{position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:20px;background:rgba(6,42,85,.55);backdrop-filter:blur(3px)}
 .ov.show{display:grid;animation:fade .25s ease-out}
@@ -88,43 +64,24 @@ main{position:relative;min-height:100vh;display:grid;grid-template-columns:minma
 .snd svg{width:24px;height:24px}
 .snd .x{display:none}.snd[aria-pressed="false"] .x{display:block}.snd[aria-pressed="false"] .w{display:none}
 
-@media (max-width:1000px){
-  :root{--wheel:min(94vw,560px)}
-  main{grid-template-columns:1fr;justify-items:center;padding:150px 12px 40px;gap:8px}
-  .brand{left:50%;transform:translateX(-50%);flex-direction:column;gap:6px;text-align:center;width:max-content}
-  .brand .bar{display:none}
-  .game{justify-self:center;text-align:center;padding:0 0 160px}.game h2{font-size:52px}.sub{font-size:20px}
-  .mascot{width:120px}
-  .snd{position:absolute}
-  .card-b{padding:20px}.q{font-size:21px}.scene{font-size:17px}.choice{font-size:18px}.card-h{font-size:22px;padding:14px 20px}
-}
-@media (prefers-reduced-motion:reduce){.ov.show,.card{animation:none}.glow.on{animation:none}.choice.ok{animation:none;background:#178F47}}
+.snd{position:fixed;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:var(--navy);cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 12px rgba(6,42,85,.2);z-index:5}
+.snd svg{width:24px;height:24px}
+.snd .x{display:none}.snd[aria-pressed="false"] .x{display:block}.snd[aria-pressed="false"] .w{display:none}
+@media (orientation:portrait) and (max-width:700px){:root{--sw:calc(100vw*2.75)}html,body{overflow:hidden}body{display:block}.stage{position:fixed;left:calc(50vw - .37051*var(--sw));top:calc(50vh - .48884*var(--sw)*941/1672)}}
+@media (max-width:700px){.card-b{padding:20px}.q{font-size:20px}.scene{font-size:16px}.choice{font-size:17px}.card-h{font-size:22px;padding:14px 20px}}
+@media (prefers-reduced-motion:reduce){.ov.show,.card{animation:none}.hub{animation:none}.choice.ok{animation:none;background:#178F47}.landed .ptr{animation:none}}
 </style>
 </head>
 <body>
 <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="เปิด/ปิดเสียง">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg>
 </button>
-<main>
-  <header class="brand">
-    <svg class="logo" role="img" aria-label="Thaioil" xmlns="http://www.w3.org/2000/svg" width="240" height="110.81" viewBox="0 0 240 110.81"><defs><style>.d{fill:#e01383;}.e{fill:#00518a;}</style></defs><g id="c"><path class="e" d="m121,77.54c-3.31,0-6.84.92-9.92,2.53l4.95-13.9h-43.65l-2.26,6.38h13.45l-8.63,24.42h9.16l8.67-24.42h12.36s-8.69,24.42-8.69,24.42h8.63l4.44-12.44c3.02-1.6,5.45-2.36,7.42-2.36s2.76,1.21,2.32,2.56l-4.45,12.24h8.75l4.31-12.37c1.59-4.49-1.32-7.05-6.84-7.05"/><path class="e" d="m155.3,96.94h-8.62l.72-1.82c-3.04,1.81-5.59,2.82-9.05,2.86-5.92.06-9.71-3.68-8.96-8.62.85-5.72,7.19-11.87,22.95-11.87,3.67,0,6.15.08,9.68.56l-6.72,18.89Zm-3.48-14.47c-10.71-.74-13.15,4.9-13.51,7.33-.35,2.38,1.05,3.77,3.68,3.77,1.99,0,4.37-.6,6.54-1.73l3.3-9.37Z"/><path class="e" d="m166.59,79.45l-6.29,17.51h8.58l7.46-20.72c-3.14,1.83-6.48,2.9-9.75,3.21"/><path class="e" d="m188.67,98c-8.34,0-14.18-4.19-13.38-9.55.9-6.01,9.26-10.99,18.56-10.99,8.39,0,13.99,3.67,13.14,9.33-.94,6.34-8.9,11.21-18.33,11.21m4.24-15.5c-5.58,0-8.03,4.46-8.34,6.44-.44,2.96,2.55,4.35,5.09,4.35,4.96,0,8-3.79,8.4-6.48.38-2.58-1.64-4.3-5.15-4.3"/><path class="e" d="m212.96,79.44l-6.26,17.52h8.48l7.48-20.72c-3.15,1.82-6.43,2.89-9.71,3.2"/><path class="e" d="m230.16,69.39l-9.8,27.57h8.7l10.94-30.77c-3.13,1.83-6.56,2.89-9.84,3.2"/><path class="d" d="m62.55,69.54C5.2,48.59,7.21,0,7.21,0c0,0-32.53,83.46,40.65,110.81l14.69-41.27Z"/><path class="d" d="m72.76,40.87C37.25,28,38.23,0,38.23,0c0,0-16.84,50.8,25.52,66.16l9-25.29Z"/></g></svg>
-    <span class="bar" aria-hidden="true"></span>
-    <div><h1 lang="en">QSHE <span>DAY</span></h1><p class="tag" lang="en">Safety Today Sustainable Tomorrow</p></div>
-  </header>
-  <img class="mascot" src="img/mascot.webp" alt="" width="538" height="800">
-  <div class="stage" id="stage">
-    <div class="face" id="face">
-      <img src="img/face.webp" alt="" width="1024" height="1024">
-      <svg viewBox="-100 -100 200 200" aria-hidden="true"><g id="glows"></g><g id="nums"></g></svg>
-    </div>
-    <img class="rim" src="img/rim.webp" alt="" width="1024" height="1024">
-    <button class="hub" id="hub" type="button" lang="en"><span>Spin!</span></button>
-  </div>
-
-  <section class="game" lang="en">
-    <h2>Spin &amp;<span>Answer</span></h2>
-    <p class="sub">Discover 5 Solutions<br>from RDRD</p>
-  </section>
+<main class="stage" id="stage">
+  <h1 class="sr">Thaioil QSHE DAY – Safety Today Sustainable Tomorrow</h1>
+  <h2 class="sr">Spin &amp; Answer – Discover 5 Solutions from RDRD</h2>
+  <div class="face" id="face"><img src="img/face.webp" alt="" width="506" height="506"></div>
+  <img class="ptr" src="img/pointer.webp" alt="" width="126" height="123">
+  <button class="hub" id="hub" type="button" lang="en" aria-label="Spin the wheel">SPIN</button>
 </main>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="qtext">
@@ -148,16 +105,11 @@ main{position:relative;min-height:100vh;display:grid;grid-template-columns:minma
     {scene:'ชิ้นส่วนโลหะหลังผ่านกระบวนการผลิตมีคราบน้ำมันและสิ่งสกปรกติดอยู่',q:'ผลิตภัณฑ์ใดเหมาะสำหรับงานทำความสะอาดคราบบนพื้นผิวโลหะ?',c:['Waterless Hand Cleaner','D-Oil X','Metal Cleaner'],a:2},
     {scene:'',q:'ถังเก็บน้ำมันมีคราบน้ำมันตกค้าง และต้องการทำความสะอาดถัง พร้อมลดการปล่อย VOCs ระหว่างกระบวนการทำความสะอาด ควรเลือกผลิตภัณฑ์ใด?',c:['D-Odor SX100','DSOLVE 100 / 200','Waterless Hand Cleaner'],a:1}
   ];
-  var COL=['#2559B5','#D93453','#13836E','#A86E00','#7E44AD'];
+  var COL=['#1F5FB0','#D63A52','#11806C','#A86E00','#7A45AA'];
   var N=5,A=360/N,NS='http://www.w3.org/2000/svg',NUMR=/*NUMR*/81;
-  var face=document.getElementById('face'),stage=document.getElementById('stage'),glows=document.getElementById('glows'),numsG=document.getElementById('nums');
+  var face=document.getElementById('face'),stage=document.getElementById('stage');
   function pt(r,deg){var t=(deg-90)*Math.PI/180;return [r*Math.cos(t),r*Math.sin(t)]}
   function mk(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
-  var gl=[],nums=[];
-  for(var i=0;i<N;i++){var p0=pt(97,i*A),p1=pt(97,i*A+A);
-    gl.push(mk('path',{d:'M0 0L'+p0+'A97 97 0 0 1 '+p1+'Z','class':'glow'},glows));
-    var c=pt(NUMR,i*A+A/2),t=mk('text',{x:c[0].toFixed(2),y:c[1].toFixed(2),'class':'num'},numsG);t.textContent=i+1;nums.push(t)}
-
   // sound (WebAudio, made in code)
   var ac=null,soundOn=true,sndBtn=document.getElementById('snd');
   function audio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac}
@@ -173,10 +125,10 @@ main{position:relative;min-height:100vh;display:grid;grid-template-columns:minma
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function ease(t){return 1-Math.pow(1-t,4.2)}
   function idxAt(rot){var p=((-rot)%360+360)%360;return Math.floor(p/A)%N}
-  function setRot(r){face.style.transform='rotate('+r+'deg)';nums.forEach(function(t){t.setAttribute('transform','rotate('+(-r)+' '+t.getAttribute('x')+' '+t.getAttribute('y')+')')})}
+  function setRot(r){face.style.transform='rotate('+r+'deg)'}
   function spin(forced){
     if(busy)return;busy=true;audio();hub.disabled=true;
-    gl.forEach(function(g){g.classList.remove('on')});
+    stage.classList.remove('landed');
     var target=typeof forced==='number'?forced:Math.floor(Math.random()*N);
     var land=target*A+A*(.15+Math.random()*.7);
     var start=angle,turns=reduce?1:6,end=start-(((start%360)+360)%360)-land+360*(turns+1);
@@ -190,7 +142,7 @@ main{position:relative;min-height:100vh;display:grid;grid-template-columns:minma
     requestAnimationFrame(frame);
   }
   function done(r){
-    angle=r;var i=idxAt(r);gl[i].classList.add('on');ding();
+    angle=r;var i=idxAt(r);stage.classList.add('landed');ding();
     setTimeout(function(){show(i);busy=false;hub.disabled=false},reduce||window.__fast?50:700);
   }
   function show(i){
@@ -212,7 +164,7 @@ main{position:relative;min-height:100vh;display:grid;grid-template-columns:minma
     ov.dataset.q=i+1;ov.classList.add('show');document.getElementById('card').focus({preventScroll:true});
   }
   function close(){ov.classList.remove('show');hub.focus({preventScroll:true})}
-  hub.onclick=function(){spin()};
+  hub.onclick=function(){spin()};face.onclick=function(){spin()};
   again.onclick=function(){close();spin()};
   ov.addEventListener('click',function(e){if(e.target===ov)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('show'))close()});
