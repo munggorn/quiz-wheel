@@ -52,7 +52,7 @@ body::before{content:"";position:fixed;inset:-40px;background:url(img/scene.webp
 .choice:disabled{cursor:default}
 .choice .k{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;font:800 20px 'Kanit',sans-serif}
 .choice .m{margin-left:auto;font:800 26px 'Kanit',sans-serif;display:flex;align-items:center;gap:10px}
-.choice .tag{font:700 15px/1 'Anuphan',sans-serif;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.95);color:var(--ink);white-space:nowrap}
+.choice .tag{font:700 17px/1 'Anuphan',sans-serif;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.95);color:var(--ink);white-space:nowrap}
 .choices.locked .choice:not(.sel):not(.ok){opacity:.5}
 .choice.sel{background:var(--navy);border-color:var(--navy);color:#fff;transform:scale(.98);transition:transform .12s}
 .choice.sel .k{background:#fff;color:var(--navy)}
@@ -63,7 +63,7 @@ body::before{content:"";position:fixed;inset:-40px;background:url(img/scene.webp
 .choice.ok.sel{animation:popok .35s ease,blinkok .5s steps(1) .35s infinite}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 @keyframes popok{50%{transform:scale(1.06)}}
-.verdict{margin:-8px 0 16px;font:800 22px/1.3 'Kanit',sans-serif;min-height:0}
+.verdict{margin:-8px 0 16px;font:800 28px/1.3 'Kanit',sans-serif;min-height:0}
 .verdict:empty{display:none}
 .verdict.good{color:#137A3B}.verdict.no{color:#B01828}
 .verdict.in{animation:pop .3s ease}
