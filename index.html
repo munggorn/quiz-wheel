@@ -7,6 +7,8 @@
 <title>QSHE DAY – Spin &amp; Answer</title>
 <link rel="preload" href="fonts/kanit-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Montserrat';font-weight:600;font-display:swap;src:url(fonts/montserrat-600-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Montserrat';font-weight:800;font-display:swap;src:url(fonts/montserrat-800-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Anuphan';font-weight:500;font-display:swap;src:url(fonts/anuphan-500-thai.woff2) format('woff2');unicode-range:U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC}
 @font-face{font-family:'Anuphan';font-weight:500;font-display:swap;src:url(fonts/anuphan-500-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Anuphan';font-weight:700;font-display:swap;src:url(fonts/anuphan-700-thai.woff2) format('woff2');unicode-range:U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC}
@@ -15,26 +17,26 @@
 @font-face{font-family:'Kanit';font-weight:800;font-display:swap;src:url(fonts/kanit-800-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{
   --navy:#0B3D78; --pink:#E01383; --ok:#1FA855; --bad:#D62839; --ink:#14233A;
-  --wheel:min(calc(100vh - 110px),52vw,860px);
+  --wheel:min(calc(100vh - 100px),55vw,900px);
   /* rim art geometry (fractions of the rim image) */
   --fx:.4976; --fy:.3724; --fr:.262;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:'Anuphan',system-ui,sans-serif;color:var(--ink);background:#EAF4FC url(img/bg.webp) center bottom/cover no-repeat;min-height:100vh;overflow-x:hidden}
+body{margin:0;font-family:'Anuphan',system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse 34% 46% at 72% 46%,rgba(255,255,255,.82),rgba(255,255,255,.55) 55%,rgba(255,255,255,0) 100%),radial-gradient(ellipse 32% 15% at 18% 7%,rgba(255,255,255,.85),rgba(255,255,255,0) 100%),#EAF4FC url(img/bg.webp) center bottom/cover no-repeat;min-height:100vh;overflow-x:hidden}
 main{position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:clamp(12px,2vw,40px);padding:clamp(96px,13vh,130px) clamp(16px,3vw,56px) 0}
 .brand{position:absolute;top:clamp(16px,3vh,32px);left:clamp(16px,3vw,48px);display:flex;align-items:center;gap:clamp(14px,1.6vw,26px);z-index:3}
 .logo{width:clamp(110px,9.5vw,160px);height:auto;display:block}
 .brand .bar{width:2px;align-self:stretch;margin:8px 0;background:rgba(11,61,120,.35)}
-.brand h1{margin:0;font:800 clamp(36px,3.6vw,60px)/1 'Kanit',sans-serif;color:var(--navy)}
+.brand h1{margin:0;font:800 clamp(38px,3.8vw,64px)/1 'Montserrat','Kanit',sans-serif;color:var(--navy);letter-spacing:-.02em}
 .brand h1 span{color:var(--pink)}
-.tag{margin:4px 0 0;font:700 clamp(16px,1.45vw,24px)/1.2 'Anuphan',sans-serif;color:var(--navy)}
+.tag{margin:6px 0 0;font:600 clamp(16px,1.5vw,25px)/1.2 'Montserrat','Anuphan',sans-serif;color:var(--navy-ink,#0A2F5E)}
 .mascot{position:absolute;left:clamp(8px,2vw,40px);bottom:0;width:clamp(130px,13vw,220px);height:auto;pointer-events:none;z-index:4;filter:drop-shadow(0 8px 12px rgba(6,42,85,.25))}
 
 /* right: game title */
 .game{justify-self:start;padding-bottom:6vh}
-.game h2{margin:0;font:800 clamp(60px,7.2vw,124px)/.95 'Kanit',sans-serif;color:var(--navy);letter-spacing:-.01em}
-.game h2 span{display:block;color:var(--pink)}
-.sub{margin:18px 0 0;font:700 clamp(22px,2.4vw,40px)/1.25 'Anuphan',sans-serif;color:var(--navy)}
+.game h2{margin:0;font:800 clamp(64px,7.6vw,132px)/.98 'Montserrat','Kanit',sans-serif;color:#0A2F5E;letter-spacing:-.03em}
+.game h2 span{display:block;color:#D4116F}
+.sub{margin:20px 0 0;font:600 clamp(22px,2.4vw,40px)/1.25 'Montserrat','Anuphan',sans-serif;color:#0A2F5E}
 
 /* wheel */
 .stage{position:relative;width:var(--wheel);aspect-ratio:1;align-self:end;justify-self:center}
@@ -42,13 +44,13 @@ main{position:relative;min-height:100vh;display:grid;grid-template-columns:minma
 .face{position:absolute;z-index:1;left:calc((var(--fx) - var(--fr))*100%);top:calc((var(--fy) - var(--fr))*100%);width:calc(var(--fr)*200%);aspect-ratio:1;will-change:transform}
 .face img{width:100%;height:100%;display:block;border-radius:50%}
 .face svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.num{font:800 24px 'Kanit',sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:rgba(0,0,0,.2);stroke-width:2}
+.num{font:800 26px 'Montserrat',sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:rgba(20,30,60,.55);stroke-width:4;stroke-linejoin:round}
 .glow{fill:none;stroke:#FFF6B0;stroke-width:5;opacity:0}
 .glow.on{opacity:1;animation:glow .6s ease-in-out infinite alternate}
 @keyframes glow{from{stroke:#FFFFFF}to{stroke:#FFE14D}}
-.hub{position:absolute;z-index:3;left:calc(var(--fx)*100%);top:calc(var(--fy)*100%);width:calc(var(--fr)*62%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:5px solid #FFF7E2;cursor:pointer;
+.hub{position:absolute;z-index:3;left:calc(var(--fx)*100%);top:calc(var(--fy)*100%);width:calc(var(--fr)*56%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:5px solid #FFF7E2;cursor:pointer;
   background:radial-gradient(circle at 40% 32%,#FFFDF5 0 30%,#F6EBD2 70%,#E3CFA4 100%);box-shadow:0 0 0 5px #D9A93A,0 10px 24px rgba(6,42,85,.35);
-  font:800 calc(var(--wheel)*.05)/1 'Kanit',sans-serif;color:var(--navy);transition:transform .15s}
+  font:800 calc(var(--wheel)*.045)/1 'Montserrat',sans-serif;color:var(--navy);transition:transform .15s}
 .hub span{display:inline-block;transform:rotate(-8deg)}
 .hub:hover{transform:translate(-50%,-50%) scale(1.06)}
 .hub:active{transform:translate(-50%,-50%) scale(.95)}
@@ -147,7 +149,7 @@ main{position:relative;min-height:100vh;display:grid;grid-template-columns:minma
     {scene:'',q:'ถังเก็บน้ำมันมีคราบน้ำมันตกค้าง และต้องการทำความสะอาดถัง พร้อมลดการปล่อย VOCs ระหว่างกระบวนการทำความสะอาด ควรเลือกผลิตภัณฑ์ใด?',c:['D-Odor SX100','DSOLVE 100 / 200','Waterless Hand Cleaner'],a:1}
   ];
   var COL=['#2559B5','#D93453','#13836E','#A86E00','#7E44AD'];
-  var N=5,A=360/N,NS='http://www.w3.org/2000/svg',NUMR=/*NUMR*/80;
+  var N=5,A=360/N,NS='http://www.w3.org/2000/svg',NUMR=/*NUMR*/81;
   var face=document.getElementById('face'),stage=document.getElementById('stage'),glows=document.getElementById('glows'),numsG=document.getElementById('nums');
   function pt(r,deg){var t=(deg-90)*Math.PI/180;return [r*Math.cos(t),r*Math.sin(t)]}
   function mk(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
