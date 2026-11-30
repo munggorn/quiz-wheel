@@ -19,7 +19,7 @@
   --wheel:min(74vh,600px,92vw);
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
+body{margin:0}
 body{font-family:'Mitr',system-ui,sans-serif;color:var(--ink);background:#bfe9f2 url(img/bg.webp) center/cover no-repeat fixed;min-height:100vh;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 55%,rgba(255,250,240,.35),rgba(255,250,240,0) 70%);pointer-events:none}
 main{position:relative;min-height:100vh;display:grid;grid-template-columns:auto minmax(0,500px);align-items:center;justify-content:center;gap:clamp(32px,5vw,88px);padding:32px clamp(16px,4vw,64px)}
@@ -90,13 +90,14 @@ main{position:relative;min-height:100vh;display:grid;grid-template-columns:auto 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 @media (max-width:900px){
-  main{grid-template-columns:1fr;gap:24px;padding:72px 14px 32px}
+  main{grid-template-columns:1fr;align-content:start;gap:20px;padding:24px 14px 32px}
+  body{background-attachment:scroll;background-position:center bottom}
+  .stage{order:2}.side{order:1}.side:has(.card.show){order:3}
   .snd{position:absolute}
   .side{min-height:0}
   .intro{text-align:center}
-  .intro h1{font-size:40px}
+  .intro h1{font-size:38px;padding-right:56px;padding-left:56px}
   .intro p{font-size:18px;margin:12px 0 0}
-  .intro .btn{display:none}
   .card-body{padding:24px 18px}
   .q{font-size:20px}.scene{font-size:17px}.choice{font-size:18px}
 }
@@ -135,8 +136,7 @@ main{position:relative;min-height:100vh;display:grid;grid-template-columns:auto 
   <section class="side" aria-live="polite">
     <div class="intro" id="intro">
       <h1>หมุนวงล้อ<br>ตอบคำถาม</h1>
-      <p>วงล้อหยุดช่องไหน ตอบคำถามข้อนั้น</p><br>
-      <button class="btn" id="spinBtn" type="button">หมุนวงล้อ</button>
+      <p>วงล้อหยุดช่องไหน ตอบคำถามข้อนั้น</p>
     </div>
     <article class="card" id="card">
       <div class="awning"></div>
@@ -170,8 +170,8 @@ main{position:relative;min-height:100vh;display:grid;grid-template-columns:auto 
   for(var i=0;i<N;i++){
     var g=el('g',{'class':'seg'},rotor),a0=i*A,a1=a0+A,p0=pt(R-6,a0),p1=pt(R-6,a1);
     el('path',{d:'M0 0L'+p0+'A'+(R-6)+' '+(R-6)+' 0 0 1 '+p1+'Z',fill:SEG[i].f},g);
-    var lp=pt(R*.64,a0+A/2);
-    var tx=el('text',{x:lp[0],y:lp[1],fill:SEG[i].t,stroke:SEG[i].s,'stroke-width':6,transform:'rotate('+(a0+A/2)+' '+lp[0]+' '+lp[1]+')'},g);tx.textContent=i+1;
+    var lp=pt(R*.6,a0+A/2);
+    var tx=el('text',{x:lp[0],y:lp[1],fill:SEG[i].t,stroke:SEG[i].s,'stroke-width':6,'class':'num'},g);tx.textContent=i+1;
     segs.push(g);
   }
   for(i=0;i<N;i++){var q=pt(R-6,i*A);el('line',{x1:0,y1:0,x2:q[0],y2:q[1],stroke:'#FFF4DE','stroke-width':6},rotor)}
@@ -187,16 +187,17 @@ main{position:relative;min-height:100vh;display:grid;grid-template-columns:auto 
   sndBtn.onclick=function(){soundOn=!soundOn;sndBtn.setAttribute('aria-pressed',soundOn);audio()};
 
   // ---- spin ----
-  var angle=0,busy=false,hub=document.getElementById('hub'),spinBtn=document.getElementById('spinBtn'),again=document.getElementById('again');
+  var angle=0,busy=false,hub=document.getElementById('hub'),again=document.getElementById('again');
   var intro=document.getElementById('intro'),card=document.getElementById('card');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function ease(t){return 1-Math.pow(1-t,4.2)}
   function idxAt(rot){var p=((-rot)%360+360)%360;return Math.floor(p/A)%N}
   window.__wheel={idxAt:idxAt,angle:function(){return angle},QS:QS};
-  function setRot(r){rotor.setAttribute('transform','rotate('+r+')')}
+  var nums=[].slice.call(rotor.querySelectorAll('.num'));
+  function setRot(r){rotor.setAttribute('transform','rotate('+r+')');nums.forEach(function(t){t.setAttribute('transform','rotate('+(-r)+' '+t.getAttribute('x')+' '+t.getAttribute('y')+')')})}
   function spin(){
     if(busy)return;busy=true;audio();
-    hub.disabled=spinBtn.disabled=again.disabled=true;
+    hub.disabled=again.disabled=true;
     stage.classList.remove('landed');segs.forEach(function(s,k){s.classList.remove('hit');hls[k].classList.remove('on')});
     card.classList.remove('show');intro.style.display='';
     var target=Math.floor(Math.random()*N);
@@ -219,7 +220,7 @@ main{position:relative;min-height:100vh;display:grid;grid-template-columns:auto 
     angle=r;busy=false;stage.classList.remove('chase');
     var i=idxAt(r);segs[i].classList.add('hit');hls[i].classList.add('on');stage.classList.add('landed');ding();
     show(i);
-    hub.disabled=spinBtn.disabled=again.disabled=false;
+    hub.disabled=again.disabled=false;
   }
   function show(i){
     var Q=QS[i];intro.style.display='none';
@@ -236,8 +237,8 @@ main{position:relative;min-height:100vh;display:grid;grid-template-columns:auto 
     card.dataset.q=i+1;
     if(matchMedia('(max-width:900px)').matches)card.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
   }
-  hub.onclick=spin;spinBtn.onclick=spin;again.onclick=function(){if(matchMedia('(max-width:900px)').matches)window.scrollTo({top:0,behavior:'smooth'});spin()};
-  setRot(0);
+  hub.onclick=spin;again.onclick=function(){if(matchMedia('(max-width:900px)').matches)window.scrollTo({top:0,behavior:'smooth'});spin()};
+  angle=-A/2;setRot(angle);
 })();
 </script>
 </body>
